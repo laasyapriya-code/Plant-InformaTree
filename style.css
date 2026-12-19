@@ -1,0 +1,253 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=DM+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap');
+
+/* BOTANICAL JOURNAL COLOUR SYSTEM */
+
+:root {
+    --cream: #F7F3EB;
+    --card: #FFFDF8;
+    --forest: #1E2D24;
+    --green: #2D4A32;
+    --sage: #8FA998;
+    --terracotta: #C96F4A;
+    --yellow: #E9B44C;
+    --sand: #E3DCCB;
+}
+
+/* MAIN BACKGROUND */
+
+.stApp {
+    background-color: var(--cream);
+    background-image:
+        radial-gradient(rgba(45, 74, 50, 0.035) 0.7px, transparent 0.7px);
+    background-size: 8px 8px;
+    color: var(--forest);
+    font-family: 'DM Sans', sans-serif;
+}
+
+/* MAIN CONTENT WIDTH AND SPACING */
+
+.block-container {
+    max-width: 1200px;
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+}
+
+/* TYPOGRAPHY */
+
+h1, h2, h3, h4 {
+    font-family: 'Fraunces', serif !important;
+    color: var(--forest) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.6px;
+}
+
+h1 {
+    font-size: clamp(2.4rem, 5vw, 4rem) !important;
+    line-height: 1.12 !important;
+}
+
+h2 {
+    font-size: 2.1rem !important;
+}
+
+h3 {
+    font-size: 1.45rem !important;
+}
+
+p, label, li, .stMarkdown {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--forest);
+    line-height: 1.65;
+}
+
+/* SMALL HANDWRITTEN NOTES */
+
+.botanical-note {
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    color: var(--green);
+}
+
+/* SIDEBAR */
+
+section[data-testid="stSidebar"] {
+    background-color: var(--green);
+    border-right: 1px solid var(--sand);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--cream) !important;
+    font-family: 'DM Sans', sans-serif;
+}
+
+section[data-testid="stSidebar"] h1,
+section[data-testid="stSidebar"] h2,
+section[data-testid="stSidebar"] h3 {
+    font-family: 'Fraunces', serif !important;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label {
+    background: rgba(255, 253, 248, 0.07);
+    border-radius: 12px;
+    padding: 10px 13px;
+    margin: 5px 0;
+    transition: background 0.2s ease;
+}
+
+section[data-testid="stSidebar"] div[role="radiogroup"] label:hover {
+    background: rgba(255, 253, 248, 0.16);
+}
+
+/* BUTTONS */
+
+.stButton > button,
+.stFormSubmitButton > button {
+    background: var(--green) !important;
+    color: var(--cream) !important;
+    border: 1px solid var(--green) !important;
+    border-radius: 999px !important;
+    padding: 0.65rem 1.5rem !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-weight: 600 !important;
+    transition: all 0.2s ease;
+    box-shadow: none !important;
+}
+
+.stButton > button:hover,
+.stFormSubmitButton > button:hover {
+    background: var(--terracotta) !important;
+    border-color: var(--terracotta) !important;
+    color: white !important;
+    transform: translateY(-1px);
+}
+
+/* INPUT FIELDS */
+
+.stTextInput input,
+.stNumberInput input,
+.stTextArea textarea,
+.stDateInput input {
+    background: var(--card) !important;
+    color: var(--forest) !important;
+    border: 1px solid var(--sand) !important;
+    border-radius: 12px !important;
+    font-family: 'DM Sans', sans-serif !important;
+}
+
+.stSelectbox div[data-baseweb="select"] > div {
+    background: var(--card);
+    border-color: var(--sand);
+    border-radius: 12px;
+}
+
+/* FILE UPLOAD */
+
+[data-testid="stFileUploader"] section {
+    background: var(--card);
+    border: 2px dashed var(--sage);
+    border-radius: 18px;
+    padding: 1.5rem;
+}
+
+[data-testid="stFileUploader"] button {
+    border-radius: 999px !important;
+}
+
+/* CARDS AND EXPANDERS */
+
+div[data-testid="stExpander"] {
+    background: var(--card);
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 12px;
+}
+
+div[data-testid="stExpander"] summary {
+    font-family: 'Fraunces', serif;
+    color: var(--forest);
+    font-weight: 600;
+}
+
+/* METRICS */
+
+div[data-testid="stMetric"] {
+    background: var(--card);
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+div[data-testid="stMetricLabel"] {
+    color: var(--green);
+    font-weight: 600;
+}
+
+div[data-testid="stMetricValue"] {
+    color: var(--forest);
+    font-family: 'Fraunces', serif;
+}
+
+/* ALERTS */
+
+div[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: 1px solid var(--sand);
+}
+
+/* PROGRESS BARS */
+
+.stProgress > div > div > div > div {
+    background-color: var(--sage) !important;
+}
+
+/* IMAGES */
+
+[data-testid="stImage"] img {
+    border-radius: 16px;
+    border: 5px solid var(--card);
+    box-shadow: 0 4px 14px rgba(30, 45, 36, 0.08);
+}
+
+/* DIVIDERS */
+
+hr {
+    border-color: var(--sand) !important;
+    opacity: 0.9;
+}
+
+/* FORM CONTAINERS */
+
+[data-testid="stForm"] {
+    background: var(--card);
+    border: 1px solid var(--sand);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    visibility: hidden;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 768px) {
+    .block-container {
+        padding: 1.2rem 1rem 2rem;
+    }
+
+    h1 {
+        font-size: 2.4rem !important;
+    }
+
+    h2 {
+        font-size: 1.8rem !important;
+    }
+
+    div[data-testid="stMetric"] {
+        padding: 12px;
+    }
+}

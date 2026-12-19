@@ -1,3 +1,4 @@
+
 import streamlit as st
 from PIL import Image
 from datetime import date
@@ -24,6 +25,17 @@ st.set_page_config(
     page_icon="🌱",
     layout="wide"
 )
+
+
+# -----------------------------------
+# LOAD BOTANICAL JOURNAL DESIGN
+# -----------------------------------
+
+with open("style.css", "r", encoding="utf-8") as css_file:
+    st.markdown(
+        f"<style>{css_file.read()}</style>",
+        unsafe_allow_html=True
+    )
 
 
 # -----------------------------------
@@ -163,18 +175,7 @@ elif page == "Plant Identification":
         "to explore its possible identity."
     )
 
-    st.info(
-        "This experimental feature uses our trained "
-        "MobileNetV2 model to compare the uploaded image "
-        "with the 38 classes represented in the PlantVillage dataset."
-    )
-
-    st.warning(
-        "This model was trained for PlantVillage crop and disease "
-        "classification, not general identification of every plant "
-        "species. It may produce incorrect predictions, including "
-        "high-confidence predictions for unsupported plants."
-    )
+    
 
     st.divider()
 
@@ -249,18 +250,7 @@ elif page == "Plant Identification":
                             min(max(score, 0.0), 1.0)
                         )
 
-                    st.warning(
-                        "These are model predictions, not confirmed "
-                        "plant identifications. The model always selects "
-                        "from its 38 trained classes. Confidence does "
-                        "not guarantee correctness."
-                    )
-
-                    st.info(
-                        "For reliable identification, compare the "
-                        "prediction with the actual plant's features "
-                        "and seek expert confirmation when necessary."
-                    )
+                    
 
                 else:
 
@@ -292,16 +282,7 @@ elif page == "Disease Detection":
         "to explore its health and receive care information."
     )
 
-    st.info(
-        "Our MobileNetV2 model was trained using the "
-        "PlantVillage dataset containing 38 classes."
-    )
-
-    st.warning(
-        "Predictions may be unreliable for unsupported plants "
-        "or photographs taken in different conditions. "
-        "Model confidence is not a guarantee of accuracy."
-    )
+    
 
     uploaded_leaf = st.file_uploader(
         "Upload a leaf photograph",
