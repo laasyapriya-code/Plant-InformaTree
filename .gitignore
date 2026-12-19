@@ -1,0 +1,7 @@
+venv/
+__pycache__/
+*.pyc
+*.db
+plant1.jpg
+plant2.jpg
+plant3.jpg
